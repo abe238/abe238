@@ -1,7 +1,28 @@
 {
-  "published_at": "2026-12-11T09:30:33Z",
-  "date": "Dec 11, 2026",
-  "title": "fastsecrets 1.0.1 released",
-  "line": "The fastest local secrets tool for agents.",
-  "url": "https://fastsecrets.abediaz.ai"
+  "items": [
+    {
+      "published_at": "2026-12-11T09:30:33Z",
+      "date": "Dec 11, 2026",
+      "name": "fastsecrets",
+      "version": "1.0.1",
+      "line": "The fastest local secrets tool for agents.",
+      "url": "https://fastsecrets.abediaz.ai"
+    },
+    {
+      "published_at": "2026-12-06T01:09:19Z",
+      "date": "Dec 6, 2026",
+      "name": "Marathon",
+      "version": "0.1.6",
+      "line": "Your Mac stays awake while Claude Code, Codex and local LLMs run, then sleeps when they're done. Rust menu bar app + CLI. Built for the long run, the long-horizon agent run.",
+      "url": "https://marathon.abediaz.ai"
+    },
+    {
+      "published_at": "2026-12-05T06:59:52Z",
+      "date": "Dec 5, 2026",
+      "name": "sparephone",
+      "version": "0.3.4",
+      "line": "Give your spare phone to your agent: a real phone line for AI agents, over Bluetooth, with safety rules in code.",
+      "url": "https://github.com/abe238/sparephone/releases/tag/v0.3.4"
+    }
+  ]
 }
