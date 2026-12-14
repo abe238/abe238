@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="49" height="40" viewBox="0 0 49 40" role="img" aria-label="X"><title>X</title><style>
+.rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.fade{animation:fade 1.2s ease both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.tw{animation:tw 3.2s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.95}50%{opacity:.2}}
+.drift{animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-14px)}}
+.drift2{animation:drift2 26s ease-in-out infinite alternate}
+@keyframes drift2{from{transform:translateX(0)}to{transform:translateX(-5px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style><defs><path id="semi-58" d="M16 0 250 348 18 697H156L331 429L505 697H643L410 348L645 0H507L330 265L154 0Z"/></defs><rect x="1" y="1" width="47" height="38" rx="19" fill="#0a2540" stroke="#8fd3ff"/><g fill="#8fd3ff" transform="translate(19.7 25.0) scale(0.01450 -0.01450)"><use href="#semi-58" x="0"/></g></svg>
