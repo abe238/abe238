@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Find the newest release across Abe's AI repos and write latest.json for build.py.
+"""Find the three most recent releases across Abe's AI repos (one per repo) and write latest.json for build.py.
 
 Runs in the scheduled GitHub Action. Only repos in ALLOW count, so the card stays on
 AI and AI-for-social-impact work. Keeps the current card when nothing newer is found
@@ -21,35 +21,34 @@ def get(path):
     with urllib.request.urlopen(req, timeout=20) as r:
         return json.load(r)
 
-best = None
+NAMES = {"marathon": "Marathon", "onionskin": "Onionskin", "decision-tune": "DecisionTune", "realstop": "RealStop",
+         "hotinai": "hotin", "volatility-driven-decay": "VDD", "realstopbench": "RealStopBench"}
+
+found = []  # newest stable release of each allowed repo
 for full in ALLOW:
     try:
-        rel = get(f"repos/{full}/releases?per_page=5")
+        rel = get(f"repos/{full}/releases?per_page=10")
         repo = get(f"repos/{full}")
     except Exception as e:
         print("skip", full, e, file=sys.stderr); continue
     if repo.get("private") or repo.get("fork"): continue
-    for r in rel:
-        if r.get("draft") or r.get("prerelease") or not r.get("published_at"): continue
-        if not best or r["published_at"] > best[0]["published_at"]:
-            best = (r, repo)
-        break
+    r = next((r for r in rel if not r.get("draft") and not r.get("prerelease") and r.get("published_at")), None)
+    if r: found.append((r, repo))
+
+if not found:
+    print("no releases found; keeping current card"); sys.exit(0)
+found.sort(key=lambda x: x[0]["published_at"], reverse=True)
+
+items = []
+for r, repo in found[:3]:
+    d = datetime.datetime.fromisoformat(r["published_at"].replace("Z", "+00:00")).date()
+    line = re.sub(r"\s*[\u2014\u2013]\s*", ", ", (repo.get("description") or "").strip())
+    items.append({"published_at": r["published_at"], "date": f"{d:%b} {d.day}, {d.year}",
+                  "name": NAMES.get(repo["name"], repo["name"]), "version": r["tag_name"].lstrip("v"),
+                  "line": line or "A new release.", "url": repo.get("homepage") or r["html_url"]})
 
 cur = json.load(open(OUT)) if os.path.exists(OUT) else {}
-if not best:
-    print("no release found; keeping current card"); sys.exit(0)
-r, repo = best
-if cur.get("published_at", "") >= r["published_at"]:
-    print("card already current:", cur.get("title")); sys.exit(0)
-
-NAMES = {"marathon": "Marathon", "onionskin": "Onionskin", "decision-tune": "DecisionTune", "realstop": "RealStop",
-         "hotinai": "hotin", "volatility-driven-decay": "VDD", "realstopbench": "RealStopBench"}
-name = NAMES.get(repo["name"], repo["name"])
-tag = r["tag_name"].lstrip("v")
-d = datetime.datetime.fromisoformat(r["published_at"].replace("Z", "+00:00")).date()
-line = re.sub(r"\s*[\u2014\u2013]\s*", ", ", (repo.get("description") or "").strip())
-card = {"published_at": r["published_at"], "date": f"{d:%b} {d.day}, {d.year}",
-        "title": f"{name} {tag} released", "line": line or f"A new release of {name}.",
-        "url": repo.get("homepage") or r["html_url"]}
-json.dump(card, open(OUT, "w"), indent=2)
-print("new card:", card["title"])
+if cur.get("items") == items:
+    print("card already current"); sys.exit(0)
+json.dump({"items": items}, open(OUT, "w"), indent=2)
+print("updated:", ", ".join(f"{i['name']} {i['version']}" for i in items))
