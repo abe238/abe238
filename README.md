@@ -9,7 +9,7 @@
 <p>
 <a href="https://fastsecrets.abediaz.ai"><img src="https://raw.githubusercontent.com/abe238/abe238/main/assets/latest-1.svg" alt="Latest release, Dec 11, 2026: fastsecrets 1.0.1" width="100%"></a><br>
 <a href="https://marathon.abediaz.ai"><img src="https://raw.githubusercontent.com/abe238/abe238/main/assets/latest-2.svg" alt="Latest release, Dec 6, 2026: Marathon 0.1.6" width="100%"></a><br>
-<a href="https://github.com/abe238/sparephone/releases/tag/v0.3.4"><img src="https://raw.githubusercontent.com/abe238/abe238/main/assets/latest-3.svg" alt="Latest release, Dec 5, 2026: sparephone 0.3.4" width="100%"></a>
+<a href="https://sparephone.abediaz.ai"><img src="https://raw.githubusercontent.com/abe238/abe238/main/assets/latest-3.svg" alt="Latest release, Dec 5, 2026: sparephone 0.3.4" width="100%"></a>
 </p>
 
 <a href="https://abediaz.ai/#tracks"><img src="https://raw.githubusercontent.com/abe238/abe238/main/assets/h-work.svg" alt="What I&#x27;m working on" width="100%"></a>

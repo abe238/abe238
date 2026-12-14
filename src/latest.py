@@ -24,6 +24,11 @@ def get(path):
 NAMES = {"marathon": "Marathon", "onionskin": "Onionskin", "decision-tune": "DecisionTune", "realstop": "RealStop",
          "hotinai": "hotin", "volatility-driven-decay": "VDD", "realstopbench": "RealStopBench"}
 
+SITES = {"fastsecrets": "https://fastsecrets.abediaz.ai", "sparephone": "https://sparephone.abediaz.ai",
+         "marathon": "https://marathon.abediaz.ai", "onionskin": "https://onionskin.abediaz.ai", "hotinai": "https://hotin.ai",
+         "secrets-index": "https://secrets-index.abediaz.ai", "decision-tune": "https://decisiontune.com",
+         "realstop": "https://decisiontune.com/realstop/"}
+
 found = []  # newest stable release of each allowed repo
 for full in ALLOW:
     try:
@@ -45,7 +50,7 @@ for r, repo in found[:3]:
     line = re.sub(r"\s*[\u2014\u2013]\s*", ", ", (repo.get("description") or "").strip())
     items.append({"published_at": r["published_at"], "date": f"{d:%b} {d.day}, {d.year}",
                   "name": NAMES.get(repo["name"], repo["name"]), "version": r["tag_name"].lstrip("v"),
-                  "line": line or "A new release.", "url": repo.get("homepage") or r["html_url"]})
+                  "line": line or "A new release.", "url": repo.get("homepage") or SITES.get(repo["name"]) or r["html_url"]})
 
 cur = json.load(open(OUT)) if os.path.exists(OUT) else {}
 if cur.get("items") == items:
