@@ -1,7 +1,7 @@
 {
-  "published_at": "2026-12-09T23:59:59Z",
-  "date": "Dec 9, 2026",
-  "title": "fastsecrets 1.0.0 is post-quantum",
-  "line": "Every fastsecrets secret now uses ML-KEM-768, a lock designed to hold up against quantum computers, paired with a classic one.",
-  "url": "https://fastsecrets.abediaz.ai/story/"
+  "published_at": "2026-12-11T09:30:33Z",
+  "date": "Dec 11, 2026",
+  "title": "fastsecrets 1.0.1 released",
+  "line": "The fastest local secrets tool for agents.",
+  "url": "https://fastsecrets.abediaz.ai"
 }

@@ -6,7 +6,7 @@
 
 <a href="https://abediaz.com"><img src="https://raw.githubusercontent.com/abe238/abe238/main/assets/aside.svg" alt="My disaster relief, social impact and technology résumé lives on abediaz.com" width="100%"></a>
 
-<a href="https://fastsecrets.abediaz.ai/story/"><img src="https://raw.githubusercontent.com/abe238/abe238/main/assets/latest.svg" alt="Latest, Dec 9, 2026: fastsecrets 1.0.0 is post-quantum" width="100%"></a>
+<a href="https://fastsecrets.abediaz.ai"><img src="https://raw.githubusercontent.com/abe238/abe238/main/assets/latest.svg" alt="Latest, Dec 11, 2026: fastsecrets 1.0.1 released" width="100%"></a>
 
 <a href="https://abediaz.ai/#tracks"><img src="https://raw.githubusercontent.com/abe238/abe238/main/assets/h-work.svg" alt="What I&#x27;m working on" width="100%"></a>
 
